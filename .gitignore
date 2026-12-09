@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Données : le dataset Kaggle ne va jamais dans Git
+data/*
+!data/.gitkeep
+
+# Artefacts ML : modèles entraînés, versionnés via tags et metadata.json
+models/*
+!models/.gitkeep
+
+# Environnement / IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+*.zip
