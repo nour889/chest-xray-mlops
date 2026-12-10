@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f4f6f9; color: #1f2933;
+}
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem; background: #1f3a5f; color: #fff;
+}
+header h1 { font-size: 1.3rem; margin: 0; }
+.warning {
+  margin: 1rem auto 0; max-width: 900px; padding: .6rem 1rem;
+  background: #fff4e5; border-left: 4px solid #f59e0b; border-radius: 6px;
+}
+main { max-width: 900px; margin: 1rem auto; display: grid; gap: 1rem; padding: 0 1rem 2rem; }
+.card { background: #fff; border-radius: 10px; padding: 1.2rem 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card h2 { font-size: 1.05rem; margin-top: 0; }
+.muted { color: #6b7280; }
+.error { color: #b91c1c; }
+
+.pill { padding: .3rem .8rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.pill-ok   { background: #d1fae5; color: #065f46; }
+.pill-warn { background: #fef3c7; color: #92400e; }
+.pill-err  { background: #fee2e2; color: #991b1b; }
+.pill-wait { background: #e5e7eb; color: #374151; }
+
+.dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 220px; border: 2px dashed #9ca3af; border-radius: 10px;
+  cursor: pointer; text-align: center; padding: 1rem; color: #6b7280;
+}
+.dropzone.over { border-color: #2563eb; background: #eff6ff; }
+.dropzone img { max-height: 300px; max-width: 100%; border-radius: 6px; }
+
+button {
+  margin-top: 1rem; padding: .6rem 1.4rem; border: none; border-radius: 8px;
+  background: #2563eb; color: #fff; font-size: 1rem; cursor: pointer;
+}
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+.prediction { font-size: 1.15rem; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: .6rem; margin: .4rem 0; }
+.bar { background: #e5e7eb; border-radius: 6px; height: 14px; overflow: hidden; }
+.bar-fill { background: #93c5fd; height: 100%; }
+.bar-fill.top { background: #2563eb; }
+.bar-label { font-weight: 600; }
+.bar-value { text-align: right; font-variant-numeric: tabular-nums; }

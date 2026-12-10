@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  # 1) Tests unitaires et d'intégration (sans le vrai dataset)
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            training/requirements.txt
+            backend/requirements.txt
+
+      - name: Installer les dépendances (PyTorch CPU)
+        run: pip install -r training/requirements.txt -r backend/requirements.txt
+
+      - name: Tests du training
+        run: pytest -q training/tests
+
+      - name: Tests de l'API
+        working-directory: backend
+        run: pytest -q tests
+
+  # 2) Build des images Docker + smoke test de l'application
+  docker:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build des 3 images
+        run: docker compose --profile train build
+        env:
+          GIT_COMMIT: ${{ github.sha }}
+
+      - name: Lancer l'API et la page web
+        run: docker compose up -d backend frontend
+
+      - name: Smoke test
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf localhost:8000/health && break
+            sleep 2
+          done
+          curl -sf localhost:8000/health | grep '"status":"ok"'
+          curl -sf localhost:8080/ | grep -q "radiographies"
+          curl -sf localhost:8080/api/health | grep '"status":"ok"'
+          echo "Smoke test OK"
+
+      - name: Logs en cas d'échec
+        if: failure()
+        run: docker compose logs
+
+      - name: Arrêt
+        if: always()
+        run: docker compose down

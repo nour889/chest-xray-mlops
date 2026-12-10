@@ -1,0 +1,47 @@
+name: chest-xray-mlops
+
+services:
+  # 1) Entraînement : lancé uniquement à la demande (profil "train")
+  training:
+    profiles: ["train"]
+    build:
+      context: ./training
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    image: chest-xray-mlops/training:${TAG:-latest}
+    environment:
+      DATA_DIR: /data
+      MODEL_DIR: /models
+      EPOCHS: ${EPOCHS:-5}
+      UNFREEZE_BLOCKS: ${UNFREEZE_BLOCKS:-3}
+      CLASS_WEIGHT_POWER: ${CLASS_WEIGHT_POWER:-0.5}
+      MIN_RECALL_COVID: ${MIN_RECALL_COVID:-0.90}
+      MIN_RECALL_PNEUMONIA: ${MIN_RECALL_PNEUMONIA:-0.90}
+      MIN_F1_MACRO: ${MIN_F1_MACRO:-0.85}
+    shm_size: 1gb
+    volumes:
+      - ./data:/data:ro
+      - ./models:/models
+
+  # 2) API FastAPI : lit le modèle dans models/ (lecture seule)
+  backend:
+    build: ./backend
+    image: chest-xray-mlops/backend:${TAG:-latest}
+    environment:
+      MODEL_DIR: /models
+    volumes:
+      - ./models:/models:ro
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  # 3) Page web Nginx : démarre quand l'API est "healthy"
+  frontend:
+    build: ./frontend
+    image: chest-xray-mlops/frontend:${TAG:-latest}
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
