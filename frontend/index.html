@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chest X-Ray MLOps</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Classification de radiographies thoraciques</h1>
+    <span id="health" class="pill pill-wait">Connexion à l'API…</span>
+  </header>
+
+  <p class="warning">⚠️ Outil pédagogique : ne remplace pas un diagnostic médical.</p>
+
+  <main>
+    <section class="card">
+      <h2>1. Déposer une radiographie</h2>
+      <label id="dropzone" class="dropzone">
+        <input id="file" type="file" accept="image/png, image/jpeg" hidden />
+        <span id="drop-text">Glissez une image ici ou cliquez pour choisir (JPEG / PNG)</span>
+        <img id="preview" alt="Aperçu" hidden />
+      </label>
+      <button id="predict" disabled>Analyser</button>
+    </section>
+
+    <section class="card">
+      <h2>2. Résultat</h2>
+      <div id="result" class="muted">Aucune analyse pour le moment.</div>
+    </section>
+
+    <section class="card">
+      <h2>Modèle en production</h2>
+      <div id="model-info" class="muted">Chargement…</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
